@@ -11,7 +11,7 @@ class StorageService(BaseModuleService):
     ENTITY = "库房位置"
     OPERATION_TERM = "提交确认"
     ACTION_HOLD = None
-    LIST_FIELDS = ["库房编号", "架号", "层号", "温控范围", "湿度范围", "管理员", "备注"]
+    LIST_FIELDS = ["库房编号", "架号", "层号", "容量", "温控范围", "湿度范围", "管理员", "备注"]
     REQUIRED_FIELDS = ["库房编号", "架号", "层号"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"提交确认": "待确认", "提交库房位置": "已确认", "撤回记录": "已撤回"}

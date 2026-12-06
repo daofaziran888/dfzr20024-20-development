@@ -1,11 +1,17 @@
 """古籍数字化修复管理平台关键业务测试。"""
 import sys
 import os
+import tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 import json
 from datetime import datetime
 from fastapi.testclient import TestClient
+
+# 使用临时数据库，避免与运行期数据或入柜安排测试共享状态。
+_db_dir = tempfile.mkdtemp(prefix="workbench-business-")
+os.environ.setdefault("WORKBENCH_DB", os.path.join(_db_dir, "workbench.sqlite3"))
+
 from app.main import app
 
 client = TestClient(app)

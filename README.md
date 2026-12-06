@@ -55,7 +55,8 @@ npm run dev
 | 纸页检测 | `paper_test` | 检测记录 | 古籍编号、页号、纤维成分 |
 | 扫描批次 | `scan_batch` | 扫描批 | 古籍编号、扫描页数、分辨率 |
 | 版本比对 | `version_diff` | 比对记录 | 古籍编号、对照版本、异文条数 |
-| 库房管理 | `storage` | 库房位置 | 库房编号、架号、层号 |
+| 库房管理 | `storage` | 库房位置 | 库房编号、架号、层号、容量 |
+| 入柜安排 | `/placement` | 入柜签收清单 | 候选层位、逐册实际位置、签收人、签收时刻 |
 | 调阅记录 | `lend` | 调阅单 | 古籍编号、调阅人、调阅目的 |
 | 专家鉴定 | `expert` | 鉴定单 | 古籍编号、鉴定领域、指派专家 |
 | 损坏报告 | `damage` | 损坏记录 | 古籍编号、损坏类型、发现日期 |
@@ -70,6 +71,16 @@ npm run dev
 | 缩微拍摄 | `microfilm` | 缩微胶卷 | 古籍编号、胶卷编号、拍摄帧数 |
 | 装帧修复 | `bind_repair` | 装帧记录 | 古籍编号、装帧类型、修复材料 |
 | 应急方案 | `emergency` | 应急记录 | 方案名称、适用场景、演练日期 |
+
+## 入柜安排
+
+- 页面：`frontend/src/views/PlacementView.vue`，古籍登记与库房管理页内嵌入柜面板。
+- 服务：`backend/app/services/placement.py`，路由：`backend/app/routers/placement_api.py`（`/api/placement`）。
+- 内部台账：`placement_batch`、`placement_line`、`capacity_adjustment`、`placement_todo`，
+  存在 `domain_state` 表中，不计入 20 个公开业务模块。
+- 容量以库房位置的 `容量` 字段为准；签收时实时复核余量，容量调整不得低于已签收册数。
+- 每册最多一条“生效”入柜记录；跨库房转移必须提供 `交接人` 并 `交接确认`。
+- 批量安排支持 `请求编号` 幂等重试；`resume` 只回读原清单，不新增入柜确认。
 
 ## 约定
 
